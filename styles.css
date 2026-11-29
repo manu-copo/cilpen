@@ -1,0 +1,594 @@
+:root {
+  --sidebar-bg: #0b1e28;
+  --content-bg: #0b1e28;
+  --title-color: #e7e8e9;
+  --text-color: #e7e8e9;
+  --submenu-text: #858e93;
+  --hover-color: #6abf4b;
+  --border-subtle: #3c4b53;
+  --font-primary: 'Figtree', sans-serif;
+  --sidebar-width: 280px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-primary);
+  color: var(--text-color);
+  background-color: var(--content-bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Menú Lateral */
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--sidebar-bg);
+  border-right: 1px solid var(--border-subtle);
+  color: var(--text-color);
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  padding: 28px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  transition: transform 0.3s ease;
+  z-index: 100;
+}
+
+/* Scrollbar discreta dentro del menú */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: rgba(11, 30, 40, 0.18);
+  border-radius: 3px;
+}
+
+.sidebar-header {
+  margin: 0 -16px 16px;  /* Compensa los 16px laterales del .sidebar */
+  padding: 0 28px 20px;  /* 16px + 12px para mantener el logo alineado con el menú */
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand-logo-link {
+  display: inline-block;
+}
+
+.brand-logo {
+  display: block;
+  max-width: 180px; 
+  width: 100%;
+  height: auto;
+}
+
+.nav-list,
+.submenu {
+  list-style: none;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+}
+
+/* Enlaces principales y botones desplegables */
+.nav-link,
+.nav-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  font-family: var(--font-primary);
+  font-size: 20px;
+  font-weight: 300;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-toggle:hover {
+  color: var(--hover-color);
+  background-color: transparent;
+}
+
+/* Enlace principal activo */
+.nav-link.active {
+  color: var(--hover-color);
+  background-color: transparent;
+  font-weight: 300;
+}
+
+/* Flecha desplegable */
+.chevron {
+  display: none;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+  opacity: 0.7;
+}
+
+.nav-toggle:hover .chevron {
+  opacity: 1;
+}
+
+/* Botón de sección cuando el submenú está abierto */
+.has-submenu.open > .nav-toggle {
+  font-weight: 300;
+}
+
+.has-submenu.open > .nav-toggle .chevron {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+/* Animación fluida del submenú */
+.submenu-wrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+}
+
+.has-submenu.open > .submenu-wrapper {
+  grid-template-rows: 1fr;
+}
+
+.submenu {
+  overflow: hidden;
+  margin-left: 16px;
+  padding-left: 10px;
+}
+
+.has-submenu.open > .submenu-wrapper > .submenu {
+  margin-top: 4px;
+  margin-bottom: 8px;
+}
+
+/* Enlaces del submenú */
+.subnav-link {
+  display: block;
+  text-decoration: none;
+  color: var(--submenu-text);
+  font-size: 15px;
+  font-weight: 300;
+  padding: 4px 10px;
+  border-radius: 6px;
+  line-height: 1.35;
+  transition: color 0.2s ease;
+}
+
+.subnav-link:hover {
+  color: var(--hover-color);
+  background-color: transparent;
+}
+
+/* Enlace de submenú activo */
+.subnav-link.active {
+  color: var(--hover-color);
+  background-color: transparent;
+  font-weight: 300;
+}
+
+/* Contenido principal */
+.main-content {
+  margin-left: var(--sidebar-width);
+  width: calc(100% - var(--sidebar-width));
+  min-height: 100vh;
+  background-color: var(--content-bg);
+  padding: 0;
+}
+
+.main-content .inline-link {
+  color: var(--hover-color);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 0px solid currentColor;
+  transition: opacity 0.2s ease;
+}
+
+.main-content .inline-link:hover {
+  opacity: 0.78;
+}
+
+.main-content .content-list {
+  list-style: disc;
+  padding-left: 24px;
+  margin-top: -12px; /* Acerca un poco la lista al párrafo introductorio */
+  margin-bottom: 24px;
+  color: var(--text-color);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.main-content .content-list li {
+  margin-bottom: 10px;
+}
+
+.main-content .content-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* Contenedor estándar para textos y bloques con margen */
+.content-container {
+  padding: 48px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Respiro superior al hacer scroll hacia una subsección con id */
+.content-container[id] {
+  scroll-margin-top: 28px;
+}
+
+/* Tipografía base del contenido */
+.main-content h1,
+.col-title h2 {
+  font-size: 52px;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--title-color);
+}
+
+.main-content h2 {
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--title-color);
+  margin-bottom: 16px;
+}
+
+.main-content p {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--text-color);
+  margin-bottom: 24px;
+}
+
+.main-content p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* Modificador puntual para el h1 destacado */
+.main-content h1.highlight-color {
+  color: var(--hover-color);
+}
+
+.main-content p.col-title-bold {
+  font-weight: 400;
+  color: var(--text-color);
+  margin-bottom: 8px;
+}
+
+.section-divider {
+  border: none;
+  border-top: 1px solid;
+  color: var(--border-subtle);
+  width: 100%;
+  margin-top: 12px;    
+  margin-bottom: 12px;  
+}
+
+/* Layouts: estructura y columnas */
+.single-col-layout {
+  max-width: 1100px;
+}
+
+.single-col-layout h1 {
+  padding-top: 30px;
+}
+
+.structure-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 24px;
+}
+
+.two-col-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 64px;
+  align-items: start;
+  padding-bottom: 30px;
+}
+
+.three-col-layout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  align-items: stretch;
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+.three-col-layout .col-item {
+  padding: 0 32px;
+  border-right: 1px solid #3c4b53;
+}
+
+.three-col-layout .col-item:first-child {
+  padding-left: 0;
+}
+
+.three-col-layout .col-item:last-child {
+  padding-right: 0;
+  border-right: none;
+}
+
+/* Imagen de extremo a extremo */
+.hero-banner {
+  width: 100%;
+  overflow: hidden;
+}
+
+.hero-image,
+.hero-video {
+  display: block;
+  width: 100%;
+  height: 540px;
+  object-fit: cover;
+  object-position: left bottom;
+}
+
+/* Barra superior móvil (oculta en escritorio) */
+.mobile-header {
+  display: none;
+}
+
+.mobile-brand-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+.mobile-brand-logo {
+  display: block;
+  height: 32px;
+  width: auto;
+}
+
+.hamburger-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+/* Botón móvil */
+.mobile-menu-btn {
+  display: none;
+  background: transparent;
+  color: var(--text-color);
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.mobile-menu-btn:hover {
+  color: var(--hover-color);
+}
+
+/* Navegación inferior entre secciones */
+.section-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 32px;
+  padding: 16px 0;
+}
+
+/* Cuando solo hay un botón (ej. Introducción o última sección) */
+.section-nav.single {
+  display: flex;
+  justify-content: center;
+}
+
+.section-nav-divider {
+  width: 1px;
+  height: 64px;
+  background-color: #e7e8e9;
+}
+
+.section-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  text-decoration: none;
+  color: var(--text-color);
+}
+
+.section-nav-btn.prev {
+  justify-self: end;
+  text-align: right;
+}
+
+.section-nav-btn.next {
+  justify-self: start;
+  text-align: left;
+}
+
+.nav-btn-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-btn-label {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--submenu-text);
+}
+
+.nav-btn-title {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-color);
+  transition: color 0.2s ease;
+}
+
+.nav-arrow {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--submenu-text);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+/* Efecto hover con tu verde #6abf4b y ligero deslizamiento de flecha */
+.section-nav-btn:hover .nav-btn-title,
+.section-nav-btn:hover .nav-arrow {
+  color: var(--hover-color);
+}
+
+.section-nav-btn.prev:hover .nav-arrow {
+  transform: translateX(-4px);
+}
+
+.section-nav-btn.next:hover .nav-arrow {
+  transform: translateX(4px);
+}
+
+/* Pantallas independientes */
+.page-section {
+  display: none;
+}
+
+.page-section.active-section {
+  display: block;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    padding: 0 20px;
+    background-color: #0b1e28;
+    border-bottom: 1px solid var(--border-subtle);
+    z-index: 200;
+    transform: translateY(-100%);
+    transition: transform 0.28s ease;
+  }
+
+  /* Se muestra al hacer scroll hacia abajo o cuando el menú está abierto */
+  .mobile-header.is-visible,
+  .mobile-header.menu-is-open {
+    transform: translateY(0);
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sidebar {
+    top: 70px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 70px);
+    padding-top: 16px;
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s ease, opacity 0.25s ease;
+    z-index: 190;
+  }
+
+  .sidebar .sidebar-header {
+    display: none;
+  }
+
+  .sidebar.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+    padding: 0;
+  }
+
+  .content-container {
+    padding: 32px 20px;
+  }
+
+  .two-col-layout,
+  .three-col-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .main-content h1,
+  .col-title h2 {
+    font-size: 36px;
+  }
+
+  .main-content h2 {
+    font-size: 26px;
+  }
+
+  .three-col-layout .col-item {
+    padding: 0;
+    border-right: none;
+  }
+
+  .section-nav {
+    gap: 16px;
+  }
+
+  .section-nav-btn {
+    gap: 12px;
+  }
+
+  .nav-btn-label {
+    font-size: 14px;
+  }
+
+  .nav-btn-title {
+    font-size: 16px;
+  }
+}

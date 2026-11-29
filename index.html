@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brand Guidelines</title>
+  
+  <!-- Tipografía Figtree -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Barra superior para móviles -->
+  <header class="mobile-header" id="mobileHeader">
+    <a href="#introduccion" class="mobile-brand-link">
+      <img src="assets/logo-cilpen.svg" alt="Logo de la marca" class="mobile-brand-logo">
+    </a>
+    <button type="button" class="mobile-menu-btn" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+      <svg class="hamburger-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <!-- Menú Lateral -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="#introduccion" class="brand-logo-link">
+         <img src="assets/logo-cilpen.svg" alt="Logo de la marca" class="brand-logo">
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          
+          <!-- Introducción (enlace directo) -->
+          <li class="nav-item">
+            <a href="#introduccion" class="nav-link">Introducción</a>
+          </li>
+
+          <!-- Voz y tono -->
+          <li class="nav-item has-submenu">
+            <button type="button" class="nav-toggle" data-target="voz-y-tono" aria-expanded="false">
+              <span>Voz y tono</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="submenu-wrapper">
+              <ul class="submenu">
+                <li><a href="#voz-slogan" class="subnav-link">Slogan</a></li>
+                <li><a href="#voz-pilares" class="subnav-link">Pilares de comunicación</a></li>
+                <li><a href="#voz-manifiesto" class="subnav-link">Manifiesto</a></li>
+                <li><a href="#voz-brand-story" class="subnav-link">Brand story</a></li>
+                <li><a href="#voz-posicionamiento" class="subnav-link">Posicionamiento</a></li>
+                <li><a href="#voz-personalidad" class="subnav-link">Personalidad</a></li>
+                <li><a href="#voz-voz" class="subnav-link">Voz</a></li>
+                <li><a href="#voz-redaccion" class="subnav-link">Lineamientos generales de redacción</a></li>
+                <li><a href="#voz-vocabulario" class="subnav-link">Vocabulario</a></li>
+                <li><a href="#voz-mensajes" class="subnav-link">Grupos de mensajes</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <!-- Marca -->
+          <li class="nav-item has-submenu">
+            <button type="button" class="nav-toggle" data-target="marca" aria-expanded="false">
+              <span>Marca</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="submenu-wrapper">
+              <ul class="submenu">
+                <li><a href="#marca-estructura" class="subnav-link">Estructura</a></li>
+                <li><a href="#marca-versiones" class="subnav-link">Versiones</a></li>
+                <li><a href="#marca-monocromatismos" class="subnav-link">Monocromatismos</a></li>
+                <li><a href="#marca-posicionamiento" class="subnav-link">Posicionamiento</a></li>
+                <li><a href="#marca-espacio-seguro" class="subnav-link">Espacio seguro</a></li>
+                <li><a href="#marca-submarcas" class="subnav-link">Submarcas</a></li>
+                <li><a href="#marca-colaboraciones" class="subnav-link">Colaboraciones</a></li>
+                <li><a href="#marca-dos-donts" class="subnav-link">Do's &amp; dont's</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <!-- Colores -->
+          <li class="nav-item has-submenu">
+            <button type="button" class="nav-toggle" data-target="colores" aria-expanded="false">
+              <span>Colores</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="submenu-wrapper">
+              <ul class="submenu">
+                <li><a href="#colores-primaria" class="subnav-link">Gama primaria</a></li>
+                <li><a href="#colores-secundaria" class="subnav-link">Gama secundaria</a></li>
+                <li><a href="#colores-degradados" class="subnav-link">Degradados</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <!-- Tipografía -->
+          <li class="nav-item has-submenu">
+            <button class="nav-toggle" aria-expanded="false">
+              <span>Tipografía</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="submenu-wrapper">
+              <ul class="submenu">
+                <li><a href="#tipografia-muestrario" class="subnav-link">Muestrario</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <!-- Texturas y fondos -->
+          <li class="nav-item has-submenu">
+            <button class="nav-toggle" aria-expanded="false">
+              <span>Texturas y fondos</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="submenu-wrapper">
+              <ul class="submenu">
+                <li><a href="#texturas-generacion" class="subnav-link">Generación</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <!-- Fotografía -->
+          <li class="nav-item has-submenu">
+            <button class="nav-toggle" aria-expanded="false">
+              <span>Fotografía</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="submenu-wrapper">
+              <ul class="submenu">
+                <li><a href="#foto-principios" class="subnav-link">Principios</a></li>
+                <li><a href="#foto-dos-donts" class="subnav-link">Do's &amp; dont's</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <!-- Iconografía -->
+          <li class="nav-item has-submenu">
+            <button class="nav-toggle" aria-expanded="false">
+              <span>Iconografía</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="submenu-wrapper">
+              <ul class="submenu">
+                <li><a href="#icono-generacion" class="subnav-link">Generación y estilo</a></li>
+                <li><a href="#icono-catalogo" class="subnav-link">Catálogo</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <!-- Estructura y retículas -->
+          <li class="nav-item has-submenu">
+            <button class="nav-toggle" aria-expanded="false">
+              <span>Estructura y retículas</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="submenu-wrapper">
+              <ul class="submenu">
+                <li><a href="#reticulas-margenes" class="subnav-link">Márgenes y separaciones</a></li>
+                <li><a href="#reticulas-jerarquias" class="subnav-link">Jerarquías de información</a></li>
+                <li><a href="#reticulas-ejemplos" class="subnav-link">Ejemplos</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <!-- Señalética -->
+          <li class="nav-item has-submenu">
+            <button class="nav-toggle" aria-expanded="false">
+              <span>Señalética</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="submenu-wrapper">
+              <ul class="submenu">
+                <li><a href="#senaletica-estructura" class="subnav-link">Estructura y generación</a></li>
+              </ul>
+            </div>
+          </li>
+
+        </ul>
+      </nav>
+    </aside>
+<!-- //////////////////////////////////////////////////////// -->
+    <!-- Área de contenido principal -->
+    <main class="main-content">
+      <!-- Introducción -->
+      <section id="introduccion" class="page-section active-section">
+        <div class="hero-banner">
+          <video class="hero-video" autoplay loop muted playsinline preload="metadata">
+            <source src="assets/introduccion-banner.mp4" type="video/mp4">
+            Tu navegador no soporta la reproducción de videos en formato MP4.
+          </video>
+        </div>
+
+        <div class="content-container">
+          <div class="two-col-layout">
+            <!-- Columna izquierda: Título -->
+            <div class="col-title">
+              <h1>Guías de identidad</h1>
+            </div>
+
+            <!-- Columna derecha: Párrafos -->
+            <div class="col-text">
+              <p>
+                Bienvenidos al manual de guías de identidad de CILPEN GLOBAL. Este contennido tiene como objetivo establecer las pautas y lineamientos para mantener la coherencia y consistencia en la comunicación visual y textual de nuestra marca. 
+              </p>
+              <p>
+                Ya seas redactor o diseñador, o bien estés delegando materiales de comunicación a una agencia o a un freelancer, te interesará consultar nuestras pautas prácticas para aprovechar al máximo las posibilidades de la comunicación de CILPEN GLOBAL antes de empezar.
+              </p>
+            </div>
+          </div>
+        </div>
+        <hr class="section-divider">
+
+        <div class="content-container">
+          <div class="section-nav single">
+            <a href="#voz-y-tono" class="section-nav-btn next">
+              <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+              <div class="nav-btn-text">
+                <span class="nav-btn-label">Siguiente</span>
+                <span class="nav-btn-title">Voz y tono</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Voz y tono -->
+      <section id="voz-y-tono" class="page-section">
+
+        <div class="hero-banner">
+          <video class="hero-video" autoplay loop muted playsinline preload="metadata">
+            <source src="assets/vozytono-banner.mp4" type="video/mp4">
+            Tu navegador no soporta la reproducción de videos en formato MP4.
+          </video>
+        </div>
+
+        <!-- Bloque de dos columnas -->
+        <div class="content-container">
+          <div class="two-col-layout">
+            <div class="col-title">
+              <h1>Como vamos<br>a comunicar</h1>
+            </div>
+
+            <div class="col-text">
+              <p>
+                El objetivo es proyectar una empresa a la altura de lo que somos a través de nuestros mensajes. Para ello, es indispensable que nuestra capacidad de transformar se vea, se entienda y se reconozca. El reto no es decir más de CILPEN, es lograr que se entienda mejor. 
+              </p>
+              <p>
+                Hemos evolucionado nuestros mensajes, dejando de comunicarnos como recolectores de basura, reciclados o vertederos para posicionarnos como facilitadores de la economía circular, la logística de recursos y energía limpia. A través de esta sección encontrarás una guía de como comunicarnos a través del texto y del lenguaje para lograr esto.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- Subsección Slogan (una columna) -->
+        <div class="content-container" id="voz-slogan">
+          <div class="two-col-layout">
+            <div class="col-title">
+            </div>
+            <div class="col-text">
+              <h2>Slogan</h2>
+              <p>
+                Nuestro slogan se enfoca en la capacidad de CILPEN para transformar un problema en una oportunidad. Esta pequeña, pero potente, frase conecta perfectamente la gestión de residuos, la valorización, la innovación y la economía circular.
+              </p>
+              <h1 class="highlight-color">El valor de transformar.</h1>
+            </div>
+          </div>  
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- Subsección Pilares de comunicación -->
+        <div class="content-container" id="voz-pilares">
+          <div class="two-col-layout">
+            <div class="col-title">
+            </div>
+            <div class="col-text">
+              <h2>Pilares de comunicación</h2>
+                <p class="col-title-bold">1. Innovación y Tecnología </p>
+                <p>
+                 La innovación de Cilpen no se limita a la maquinaria. Está en la capacidad de desarrollar infraestructura, mejorar procesos y encontrar nuevas formas de gestionar y valorizar materiales. Este territorio pone en primer plano el conocimiento técnico y la capacidad industrial que hacen posibles soluciones para retos complejos.
+                </p>
+
+                <hr class="section-divider">
+
+                <p class="col-title-bold">2. Factor Humano y Social</p>
+                <p>
+                  Este territorio busca visibilizar a través de historias reales de trabajo, aprendizaje, formalización y desarrollo, que el valor de CILPEN también se encuentra en las personas que forman parte de su actividad.
+                </p>
+
+                <hr class="section-divider">
+
+                <p class="col-title-bold">3. Transformación</p>
+                <p>
+                 Transformar significa cambiar la manera de entender y gestionar los residuos, descubrir nuevas posibilidades de aprovechamiento y abrir caminos para que los materiales tengan nuevas oportunidades. Este territorio comunica la evolución constante de CILPEN y su ambición de contribuir a cambiar el rumbo de la industria, llevando su experiencia hacia nuevos retos y horizontes.
+                </p>
+            </div>
+          </div>
+        </div>
+
+        <hr class="section-divider">
+
+         <!-- Subsección Manifiesto -->
+        <div class="content-container" id="voz-manifiesto">
+          <div class="two-col-layout">
+            <div class="col-title">
+            </div>
+            <div class="col-text">
+              <h2>Manifiesto</h2>
+              <p>
+                Creemos que el futuro de un país se construye con lo que somos capaces de transformar hoy.
+              </p>
+              <p>
+                En CILPEN, asumimos esa responsabilidad y creemos que el valor de nuestro trabajo se demuestra con hechos: en la transparencia de cada proceso, en la innovación que nos impulsa a mejorar y en las soluciones que construimos junto a nuestros clientes.
+              </p>
+              <p>
+                Nos mueve transformar una necesidad cotidiana en bienestar compartido. Por eso, evolucionamos constantemente, conectamos posibilidades y avanzamos con la convicción de que siempre hay nuevas formas de hacer las cosas y mucho más por construir.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <hr class="section-divider">
+        
+        <!-- Navegación inferior -->
+        <div class="content-container">
+          <div class="section-nav">
+            <a href="#introduccion" class="section-nav-btn prev">
+              <div class="nav-btn-text">
+                <span class="nav-btn-label">Anterior</span>
+                <span class="nav-btn-title">Introducción</span>
+              </div>
+              <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </a>
+
+            <div class="section-nav-divider"></div>
+
+            <a href="#marca" class="section-nav-btn next">
+              <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+              <div class="nav-btn-text">
+                <span class="nav-btn-label">Siguiente</span>
+                <span class="nav-btn-title">Marca</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Marca -->
+      <section id="marca" class="page-section">
+
+        <div class="hero-banner">
+          <video class="hero-video" autoplay loop muted playsinline preload="metadata">
+            <source src="assets/marca-banner.mp4" type="video/mp4">
+            Tu navegador no soporta la reproducción de videos en formato MP4.
+          </video>
+        </div>
+
+        <!-- Bloque de dos columnas -->
+        <div class="content-container">
+          <div class="two-col-layout">
+            <div class="col-title">
+              <h1>El activo<br>gráfico más importante</h1>
+            </div>
+
+            <div class="col-text">
+              <p>
+                Aquí va el párrafo introductorio sobre la arquitectura y el sistema visual de la marca, su propósito y cómo se articula en los distintos puntos de contacto.
+              </p>
+              <p>
+                Aquí puedes explicar cómo se relacionan la marca principal, sus aplicaciones y los lineamientos que aseguran su coherencia visual.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- Subsección Estructura -->
+        <div class="content-container" id="marca-estructura">
+          <div class="two-col-layout">
+            <div class="col-title">
+            </div>
+            <div class="col-text">
+              <h2>Estructura</h2>
+              <p>
+                La marca gráfica de CILPEN está construida a partir de dos elementos fundamentales: el símbolo y el logotipo. Para lograr un bloque visual sólido y equilibrado, la relación de escala y espaciado entre ambos componentes se rige estrictamente por la sección áurea:
+              </p>
+              <p class="col-title-bold">Símbolo</p>
+              <p>
+                Define la altura principal de la composición, asumiendo el rol protagónico y estableciendo la escala base de la marca.
+              </p>  
+              <hr class="section-divider">
+              <p class="col-title-bold">Logotipo</p>
+              <p>
+                La caja tipográfica (de la línea base a la altura de las mayúsculas) se ajusta a la unidad 3 de la escala áurea, generando un balance óptico que permite que el texto acompañe al símbolo con contundencia pero sin competir con él.
+              </p>
+              <hr class="section-divider">
+              <p class="col-title-bold">Espacio de separación</p>
+              <p>
+                La distancia entre el símbolo y el logotipo está determinada por la unidad 1, otorgando el respiro exacto para que ambos elementos se perciban como una unidad cohesiva y ordenada.
+              </p>      
+              <hr class="section-divider">        
+              <p>
+                Al fundamentar su construcción en esta proporción matemática, la marca de CILPEN adquiere una armonía visual natural, precisa y atemporal, asegurando que la articulación entre sus partes sea siempre coherente en cualquier formato.
+              </p>
+            </div>
+          </div>
+          <div class="single-col-layout">
+            <img src="assets/marca-estructura.svg" alt="Estructura del logotipo de CILPEN GLOBAL" class="structure-image">
+          </div>
+        </div>  
+
+          <hr class="section-divider">
+
+        <!-- Subsección Versiones -->
+        <div class="content-container" id="marca-versiones">
+          <div class="two-col-layout">
+            <div class="col-title">
+            </div>
+            <div class="col-text">
+              <h2>Versiones</h2>
+              <p>
+                Para garantizar una correcta legibilidad e impacto visual en cualquier soporte físico o digital, la identidad de CILPEN cuenta con dos configuraciones oficiales:
+              </p>
+              <p class="col-title-bold">Versión horizontal</p>
+              <p>
+                Es la disposición principal de la marca. Su formato apaisado la hace ideal para espacios con mayor amplitud lateral, como encabezados web, papelería corporativa, firmas de correo, rótulos y laterales de la flotilla vehicular.
+              </p>  
+              <hr class="section-divider">
+              <p class="col-title-bold">Versión vertical</p>
+              <p>
+                Funciona como alternativa estratégica para formatos cuadrados, estrechos o composiciones centradas donde la versión horizontal perdería peso visual. Resulta óptima para uniformes, señalética, artículos promocionales, empaques y piezas digitales verticales.
+              </p>
+              <hr class="section-divider">
+              <p>
+                La elección entre ambas variantes dependerá siempre de las proporciones del espacio disponible, priorizando en todo momento la máxima claridad, el equilibrio óptico y el respeto por el área de seguridad de la marca.
+              </p>      
+            </div>
+          </div>
+          <div class="single-col-layout">
+            <img src="assets/marca-versiones.svg" alt="Vesiones de marca CILPEN GLOBAL" class="structure-image">
+          </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- Subsección Monocromatismos -->
+        <div class="content-container" id="marca-monocromatismos">
+          <div class="two-col-layout">
+            <div class="col-title">
+            </div>
+            <div class="col-text">
+              <h2>Monocromatismos</h2>
+              <p>
+                La aplicación de la marca en una sola tinta (monocromía) está reservada exclusivamente para situaciones donde las características técnicas del soporte o del método de producción impidan el uso de la versión principal a dos colores (como impresiones a una tinta, grabados, sellos, troquelados o textiles específicos).
+              </p>
+              <p>
+                Su implementación debe regirse siempre por los siguientes lineamientos:
+              </p>
+              <hr class="section-divider">
+              <p class="col-title-bold">Prioridad institucional</p>
+              <p>
+                Siempre que el material lo permita, se dará preferencia a las versiones monocromáticas en los colores principales de la marca (Azul Cilpen y Verde Cilpen), ya sea en positivo sobre fondos claros o en negativo (blanco) sobre fondos institucionales. Consulta la gama de colores institucionales permitidas <a href="#colores" class="inline-link">aquí.</a>
+              </p>
+              <hr class="section-divider">
+              <p class="col-title-bold">Estándares óptimos de contraste</p>
+              <p>
+                Estándares óptimos de contraste: La legibilidad es innegociable. Cada aplicación debe garantizar un contraste alto entre la marca y el fondo, evitando vibraciones visuales o pérdida de definición.
+              </p>
+            </div>  
+          </div>   
+          <div class="single-col-layout">  
+            <img src="assets/marca-monocromatismos.svg" alt="Monocromatismos de marca CILPEN GLOBAL" class="structure-image">
+          </div>
+        </div>  
+
+        <hr class="section-divider">
+
+        <!-- Subsección Posicionamiento -->
+        <div class="content-container" id="marca-posicionamiento">
+          <div class="two-col-layout">
+            <div class="col-title">
+            </div>
+            <div class="col-text">
+              <h2>Posicionamiento</h2>
+              <p>
+                Para mantener la coherencia visual y el equilibrio compositivo en todas las piezas gráficas, la ubicación de la marca de CILPEN debe respetar estrictamente los márgenes de seguridad del área de trabajo (consulta la reglamentación de los márgenes <a href="#colores" class="inline-link">aquí.</a>) y limitarse a las siguientes posiciones autorizadas:
+              </p>
+              <hr class="section-divider">
+              <p class="col-title-bold">Columna izquierda (Superior, centro e inferior)</p>
+              <p>
+                Es la alineación prioritaria de la marca. Sigue el sentido natural de lectura y funciona de manera óptima en piezas editoriales, presentaciones y comunicados estructurados.
+              </p>
+              <hr class="section-divider">
+              <p class="col-title-bold">Centro absoluto</p>
+              <p>
+                Reservado para portadas, pantallas de carga, cierres audiovisuales o aplicaciones donde la marca actúa como el único elemento protagónico.
+              </p>
+              <hr class="section-divider">
+              <p class="col-title-bold">Esquina inferior derecha</p>
+              <p>
+                Ideal para funcionar como firma o remate visual al concluir la lectura del contenido principal.
+              </p>
+              <hr class="section-divider">
+              <p class="col-title-bold">Posiciones no autorizada</p>
+              <p>
+                Queda descartado ubicar la marca en las zonas superior centro, superior derecha, centro derecha e inferior centro, ya que rompen el equilibrio y la consistencia del sistema.
+              </p>
+            </div>  
+          </div>   
+          <div class="single-col-layout">  
+            <img src="assets/marca-posicionamiento.svg" alt="Posicionamiento de marca CILPEN GLOBAL" class="structure-image">
+          </div>
+        </div>
+        
+        <hr class="section-divider">
+
+        <!-- Subsección Espacio seguro  -->
+        <div class="content-container" id="marca-espacio-seguro">
+          <div class="two-col-layout">
+            <div class="col-title">
+            </div>
+            <div class="col-text">
+              <h2>Espacio seguro</h2>
+              <p>
+                Para proteger la integridad, legibilidad e impacto visual de la marca gráfica de CILPEN, se ha establecido un área de seguridad perimetral que debe respetarse en todas sus aplicaciones físicas y digitales. Este margen garantiza que el logotipo respire adecuadamente y no compita con otros elementos del entorno.
+              </p>
+              <p>
+                Su construcción se determina de manera proporcional a partir de la propia estructura de la marca:
+              </p>
+              <hr class="section-divider">
+              <p class="col-title-bold">Unidad de medida (x)</p>
+              <p>
+                Se toma como referencia el ancho total del elemento central del símbolo (el árbol), el cual define la unidad base x.
+              </p>
+              <hr class="section-divider">
+              <p class="col-title-bold">Perímetro de protección</p>
+              <p>
+                A partir de los límites exteriores de la marca, se proyecta un margen constante equivalente a x hacia los cuatro lados (superior, inferior, izquierdo y derecho).
+              </p>
+              <hr class="section-divider">
+              <p class="col-title-bold">Regla de respeto</p>
+              <p>
+                Ningún elemento ajeno a la marca —como textos, fotografías, ilustraciones, bordes del formato u otros logotipos— debe invadir esta zona de reserva.
+              </p>
+              <hr class="section-divider">
+              <p>
+                Al estar basado en una proporción interna, el área de seguridad escala automáticamente junto con el tamaño de la marca, asegurando siempre un respiro visual equilibrado en cualquier formato.
+              </p>
+            </div>  
+          </div>   
+          <div class="single-col-layout">  
+            <img src="assets/marca-espacio-seguro.svg" alt="Espacio seguro de marca CILPEN GLOBAL" class="structure-image">
+          </div>
+        </div>  
+
+        <hr class="section-divider">
+
+        <!-- Navegación inferior -->
+        <div class="content-container">
+          <div class="section-nav">
+            <a href="#voz-y-tono" class="section-nav-btn prev">
+              <div class="nav-btn-text">
+                <span class="nav-btn-label">Anterior</span>
+                <span class="nav-btn-title">Voz y tono</span>
+              </div>
+              <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </a>
+
+            <div class="section-nav-divider"></div>
+
+            <a href="#colores" class="section-nav-btn next">
+              <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+              <div class="nav-btn-text">
+                <span class="nav-btn-label">Siguiente</span>
+                <span class="nav-btn-title">Colores</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Colores -->
+      <section id="colores" class="page-section">
+
+        <div class="hero-banner">
+          <video class="hero-video" autoplay loop muted playsinline preload="metadata">
+            <source src="assets/colores-banner.mp4" type="video/mp4">
+            Tu navegador no soporta la reproducción de videos en formato MP4.
+          </video>
+        </div>
+
+        <!-- Bloque de dos columnas -->
+        <div class="content-container">
+          <div class="two-col-layout">
+            <div class="col-title">
+              <h1>El activo<br>gráfico más importante</h1>
+            </div>
+
+            <div class="col-text">
+              <p>
+                Aquí va el párrafo introductorio sobre la arquitectura y el sistema visual de la marca, su propósito y cómo se articula en los distintos puntos de contacto.
+              </p>
+              <p>
+                Aquí puedes explicar cómo se relacionan la marca principal, sus aplicaciones y los lineamientos que aseguran su coherencia visual.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- Navegación inferior -->
+        <div class="content-container">
+          <div class="section-nav">
+            <a href="#voz-y-tono" class="section-nav-btn prev">
+              <div class="nav-btn-text">
+                <span class="nav-btn-label">Anterior</span>
+                <span class="nav-btn-title">Voz y tono</span>
+              </div>
+              <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </a>
+
+            <div class="section-nav-divider"></div>
+
+            <a href="#colores" class="section-nav-btn next">
+              <svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+              <div class="nav-btn-text">
+                <span class="nav-btn-label">Siguiente</span>
+                <span class="nav-btn-title">Colores</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </section>  
+    </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
