@@ -484,6 +484,100 @@ body {
   animation: fadeIn 0.25s ease;
 }
 
+/* Cuadrícula de tarjetas de color (2 columnas) */
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0px;
+  margin-top: 0px;
+  align-items: start;
+}
+
+.color-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: var(--card-height, 340px);
+  padding: 10px 20px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.color-card:hover {
+  filter: brightness(1.03);
+}
+
+.color-card:active {
+  transform: scale(0.99);
+}
+
+.color-card:focus-visible {
+  outline: 2px solid var(--hover-color);
+  outline-offset: 3px;
+}
+
+.color-card-content {
+  width: 100%;
+}
+
+/* Título en P bold */
+.main-content .color-card-title.col-title-bold {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+/* Códigos HEX / RGB / CMYK en dos columnas con P */
+.color-specs {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 28px;
+  row-gap: 4px;
+  max-width: 260px;
+}
+
+.main-content .color-spec-label,
+.main-content .color-spec-value {
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.2;
+  color: #ffffff;
+  margin-bottom: 0;
+}
+
+/* Indicador visual al copiar */
+.color-copy-badge {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: rgba(11, 30, 40, 0.4);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 300;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.color-card.is-copied .color-copy-badge {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Variante para fondos claros si algún color necesita texto oscuro */
+.color-card.is-light-bg .color-card-title.col-title-bold,
+.color-card.is-light-bg .color-spec-label,
+.color-card.is-light-bg .color-spec-value {
+  color: #0b1e28;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -590,5 +684,22 @@ body {
 
   .nav-btn-title {
     font-size: 16px;
+  }
+  .color-grid {
+    grid-template-columns: 1fr;
+    gap: 0px;
+  }
+
+  .color-card--blue {
+    order: 1;
+  }
+
+  .color-card--green {
+    order: 2;
+  }
+
+  .color-card {
+    min-height: var(--card-height, 260px);
+    padding: 10px 20px;
   }
 }

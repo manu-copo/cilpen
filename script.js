@@ -166,3 +166,51 @@ window.addEventListener('scroll', () => {
 
 window.addEventListener('hashchange', () => showScreen(window.location.hash));
 window.addEventListener('DOMContentLoaded', () => showScreen(window.location.hash));
+
+const colorCards = document.querySelectorAll('.color-card[data-hex]');
+
+function copyHexText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).catch(() => fallbackCopyText(text));
+  }
+  return Promise.resolve(fallbackCopyText(text));
+}
+
+function fallbackCopyText(text) {
+  const tempInput = document.createElement('textarea');
+  tempInput.value = text;
+  tempInput.setAttribute('readonly', '');
+  tempInput.style.position = 'fixed';
+  tempInput.style.opacity = '0';
+  document.body.appendChild(tempInput);
+  tempInput.select();
+  document.execCommand('copy');
+  document.body.removeChild(tempInput);
+}
+
+colorCards.forEach(card => {
+  const triggerCopy = () => {
+    const hexValue = card.dataset.hex;
+    if (!hexValue) return;
+
+    copyHexText(hexValue).then(() => {
+      const badge = card.querySelector('.color-copy-badge');
+      if (badge) {
+        badge.textContent = `Copiado ${hexValue}`;
+      }
+      card.classList.add('is-copied');
+      clearTimeout(card._copyTimeout);
+      card._copyTimeout = setTimeout(() => {
+        card.classList.remove('is-copied');
+      }, 1600);
+    });
+  };
+
+  card.addEventListener('click', triggerCopy);
+  card.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      triggerCopy();
+    }
+  });
+});
