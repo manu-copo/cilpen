@@ -488,41 +488,63 @@ body {
 .color-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0px;
-  margin-top: 0px;
+  gap: 24px;
+  margin-top: 24px;
   align-items: start;
 }
 
 .color-card {
+  display: flex;
+  flex-direction: column;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 0px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.color-card-surface {
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: var(--card-height, 340px);
-  padding: 10px 20px;
-  cursor: pointer;
-  user-select: none;
-  transition: transform 0.2s ease, filter 0.2s ease;
-}
-
-.color-card:hover {
-  filter: brightness(1.03);
-}
-
-.color-card:active {
-  transform: scale(0.99);
-}
-
-.color-card:focus-visible {
-  outline: 2px solid var(--hover-color);
-  outline-offset: 3px;
+  min-height: var(--card-height, 280px);
+  padding: 20px;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .color-card-content {
   width: 100%;
+  padding-right: 110px;
 }
 
-/* Título en P bold */
+.color-copy-btn {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  top: auto;
+  padding: 6px 12px;
+  border: 0px solid var(--border-subtle);
+  border-radius: 0px;
+  background-color: #ffffff;
+  color: #0b1e28;
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: 400;
+  cursor: pointer;
+  z-index: 2;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.color-copy-btn:hover {
+  background-color: #0b1e28;
+  color: #ffffff;
+}
+
+.color-copy-btn.is-copied {
+  background-color: #0b1e28;
+  color: #ffffff;
+}
+
+/* Título en P bold (tamaño y peso conservados) */
 .main-content .color-card-title.col-title-bold {
   font-size: 18px;
   font-weight: 400;
@@ -544,38 +566,82 @@ body {
 .main-content .color-spec-value {
   font-size: 12px;
   font-weight: 300;
-  line-height: 1.2;
+  line-height: 1.1;
   color: #ffffff;
   margin-bottom: 0;
 }
 
-/* Indicador visual al copiar */
-.color-copy-badge {
-  position: absolute;
-  top: 4px;
-  right: 6px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background-color: rgba(11, 30, 40, 0.4);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 300;
-  opacity: 0;
-  transform: translateY(-4px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  pointer-events: none;
-}
-
-.color-card.is-copied .color-copy-badge {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Variante para fondos claros si algún color necesita texto oscuro */
-.color-card.is-light-bg .color-card-title.col-title-bold,
-.color-card.is-light-bg .color-spec-label,
-.color-card.is-light-bg .color-spec-value {
+/* Contraste automático cuando el porcentaje aclara mucho el fondo */
+.color-card-surface.is-light-bg .color-card-title.col-title-bold,
+.color-card-surface.is-light-bg .color-spec-label,
+.color-card-surface.is-light-bg .color-spec-value {
   color: #0b1e28;
+}
+
+/* Barra de botones de porcentaje y copiar HEX debajo de la muestra */
+.color-card-controls {
+  display: block;
+  width: 100%;
+  padding: 10px 0px;
+  background-color: var(--sidebar-bg);
+  border-top: 0px solid var(--border-subtle);
+}
+
+.color-pct-group {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  width: 100%;
+  gap: 4px;
+}
+
+.color-pct-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 5px 2px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0px;
+  background: transparent;
+  color: var(--submenu-text);
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: 300;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.color-pct-btn:hover {
+  color: var(--text-color);
+  border-color: var(--text-color);
+}
+
+.color-pct-btn.is-active {
+  background-color: #ffffff;
+  border: 0px solid var(--border-subtle);
+  color: #0b1e28;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .color-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .color-card--blue {
+    order: 1;
+  }
+
+  .color-card--green {
+    order: 2;
+  }
+
+  .color-card-surface {
+    min-height: var(--card-height, 220px);
+    padding: 18px 20px;
+  }
 }
 
 @keyframes fadeIn {
@@ -698,8 +764,25 @@ body {
     order: 2;
   }
 
-  .color-card {
-    min-height: var(--card-height, 260px);
-    padding: 10px 20px;
+  .color-card-controls {
+    display: block;
+    width: 100%;
+    padding: 10px 0px;
+  }
+
+  .color-pct-group {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    width: 100%;
+    gap: 2px;
+  }
+
+  .color-pct-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 5px 1px;
+    font-size: 10px;
+    white-space: nowrap;
   }
 }

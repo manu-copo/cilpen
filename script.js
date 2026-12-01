@@ -167,50 +167,133 @@ window.addEventListener('scroll', () => {
 window.addEventListener('hashchange', () => showScreen(window.location.hash));
 window.addEventListener('DOMContentLoaded', () => showScreen(window.location.hash));
 
-const colorCards = document.querySelectorAll('.color-card[data-hex]');
-
-function copyHexText(text) {
-  if (navigator.clipboard && window.isSecureContext) {
-    return navigator.clipboard.writeText(text).catch(() => fallbackCopyText(text));
+// Opcional: si tienes valores exactos de tu tabla para un porcentaje, agrégalos aquí.
+// Si no están aquí, se calculan automáticamente desde el RGB base hacia blanco.
+const COLOR_PRESETS = {
+  'azul-cilpen': {
+    100: { hex: '004876', rgb: '00 72 118', cmyk: '100 83 30 00' }
+  },
+  'verde-cilpen': {
+    100: { hex: '6ABF4B', rgb: '106 191 75', cmyk: '55 0 88 0' }
   }
-  return Promise.resolve(fallbackCopyText(text));
+};
+
+function parseRgbTuple(rgbStr) {
+  const parts = (rgbStr || '').trim().split(/\s+/).map(Number);
+  return parts.length >= 3 && parts.every(n => !Number.isNaN(n)) ? parts : [0, 72, 118];
 }
 
-function fallbackCopyText(text) {
-  const tempInput = document.createElement('textarea');
-  tempInput.value = text;
-  tempInput.setAttribute('readonly', '');
-  tempInput.style.position = 'fixed';
-  tempInput.style.opacity = '0';
-  document.body.appendChild(tempInput);
-  tempInput.select();
+function rgbToHex(r, g, b) {
+  return [r, g, b]
+    .map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0').toUpperCase())
+    .join('');
+}
+
+function formatRgbDisplay(r, g, b) {
+  return [r, g, b].map(v => String(Math.round(v)).padStart(2, '0')).join(' ');
+}
+
+function isLightColor(r, g, b) {
+  // Luminancia relativa aproximada para cambiar texto a oscuro si el tono es muy claro
+  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return luminance > 0.68;
+}
+
+function copyTextToClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+
+function fallbackCopy(text) {
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
   document.execCommand('copy');
-  document.body.removeChild(tempInput);
+  document.body.removeChild(textarea);
 }
 
-colorCards.forEach(card => {
-  const triggerCopy = () => {
-    const hexValue = card.dataset.hex;
-    if (!hexValue) return;
+document.querySelectorAll('.color-card[data-base-rgb]').forEach(card => {
+  const colorKey = card.dataset.colorKey || '';
+  const baseName = card.dataset.baseName || 'Color';
+  const [baseR, baseG, baseB] = parseRgbTuple(card.dataset.baseRgb);
+  const baseHex = (card.dataset.baseHex || rgbToHex(baseR, baseG, baseB)).replace(/^#/, '');
+  const baseCmyk = card.dataset.baseCmyk || '';
 
-    copyHexText(hexValue).then(() => {
-      const badge = card.querySelector('.color-copy-badge');
-      if (badge) {
-        badge.textContent = `Copiado ${hexValue}`;
-      }
-      card.classList.add('is-copied');
-      clearTimeout(card._copyTimeout);
-      card._copyTimeout = setTimeout(() => {
-        card.classList.remove('is-copied');
-      }, 1600);
-    });
-  };
+  const surface = card.querySelector('.color-card-surface');
+  const titleEl = card.querySelector('[data-color-title]');
+  const hexEl = card.querySelector('[data-spec-hex]');
+  const rgbEl = card.querySelector('[data-spec-rgb]');
+  const cmykEl = card.querySelector('[data-spec-cmyk]');
+  const pctButtons = card.querySelectorAll('.color-pct-btn[data-pct]');
+  const copyBtn = card.querySelector('[data-copy-hex]');
 
-  card.addEventListener('click', triggerCopy);
-  card.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      triggerCopy();
+  let currentHex = baseHex;
+
+  function applyPercentage(pct) {
+    const ratio = Math.max(0, Math.min(100, Number(pct))) / 100;
+    const preset = (COLOR_PRESETS[colorKey] && COLOR_PRESETS[colorKey][pct]) || null;
+
+    let r = Math.round(255 - (255 - baseR) * ratio);
+    let g = Math.round(255 - (255 - baseG) * ratio);
+    let b = Math.round(255 - (255 - baseB) * ratio);
+
+    if (pct === 100) {
+      r = baseR;
+      g = baseG;
+      b = baseB;
     }
+
+    const hex = preset && preset.hex ? preset.hex.replace(/^#/, '').toUpperCase() : rgbToHex(r, g, b);
+    const rgbDisplay = preset && preset.rgb ? preset.rgb : formatRgbDisplay(r, g, b);
+    const cmykDisplay = preset && preset.cmyk
+      ? preset.cmyk
+      : (baseCmyk ? `${baseCmyk} (${pct}%)` : '');
+
+    currentHex = hex;
+
+    if (surface) {
+      surface.style.backgroundColor = `#${hex}`;
+      surface.classList.toggle('is-light-bg', isLightColor(r, g, b));
+    }
+    if (titleEl) {
+      titleEl.textContent = pct === 100 ? baseName : `${baseName} ${pct}%`;
+    }
+    if (hexEl) hexEl.textContent = hex;
+    if (rgbEl) rgbEl.textContent = rgbDisplay;
+    if (cmykEl && cmykDisplay) cmykEl.textContent = cmykDisplay;
+
+    pctButtons.forEach(btn => {
+      const isSelected = Number(btn.dataset.pct) === Number(pct);
+      btn.classList.toggle('is-active', isSelected);
+      btn.setAttribute('aria-pressed', String(isSelected));
+    });
+  }
+
+  pctButtons.forEach(btn => {
+    btn.addEventListener('click', () => applyPercentage(btn.dataset.pct));
   });
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      const textToCopy = `#${currentHex}`;
+      copyTextToClipboard(textToCopy).then(() => {
+        const originalText = 'Copiar HEX';
+        copyBtn.textContent = `Copiado ${textToCopy}`;
+        copyBtn.classList.add('is-copied');
+        clearTimeout(copyBtn._timer);
+        copyBtn._timer = setTimeout(() => {
+          copyBtn.textContent = originalText;
+          copyBtn.classList.remove('is-copied');
+        }, 1600);
+      });
+    });
+  }
+
+  applyPercentage(100);
 });
