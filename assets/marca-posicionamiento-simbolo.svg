@@ -16,10 +16,6 @@
         stroke: #6abf4b;
       }
 
-      .st2 {
-        stroke-dasharray: 5 5;
-      }
-
       .st3 {
         fill: #23343d;
       }
@@ -27,9 +23,13 @@
       .st4 {
         fill: #546168;
       }
+
+      .st2 {
+        stroke-dasharray: 5 5;
+      }
     </style>
   </defs>
-  <rect class="st3" width="1100" height="620"/>
+  <rect class="st3" width="1100" height="620" rx="20" ry="20"/>
   <g>
     <g>
       <g>
@@ -42,7 +42,7 @@
       </g>
       <g>
         <rect class="st4" x="86.08" y="99.59" width="3.6" height="14.33" transform="translate(-49.75 93.41) rotate(-45)"/>
-        <rect class="st4" x="73.12" y="104.94" width="14.33" height="3.6" transform="translate(-51.96 88.04) rotate(-45)"/>
+        <rect class="st4" x="73.12" y="104.95" width="14.33" height="3.6" transform="translate(-51.97 88.04) rotate(-45)"/>
       </g>
       <g>
         <rect class="st4" x="95.68" y="58.08" width="3.6" height="14.34"/>
@@ -79,8 +79,8 @@
   <g>
     <g>
       <g>
-        <rect class="st4" x="99.65" y="304.4" width="14.33" height="3.6" transform="translate(-185.23 165.22) rotate(-45)"/>
-        <rect class="st4" x="105.01" y="306.62" width="3.6" height="14.33" transform="translate(-190.6 167.44) rotate(-45)"/>
+        <rect class="st4" x="99.65" y="304.41" width="14.33" height="3.6" transform="translate(-185.24 165.22) rotate(-45)"/>
+        <rect class="st4" x="105.01" y="306.63" width="3.6" height="14.33" transform="translate(-190.6 167.43) rotate(-45)"/>
       </g>
       <g>
         <rect class="st4" x="54.17" y="311.99" width="14.33" height="3.6" transform="translate(-203.92 135.28) rotate(-45)"/>
@@ -88,7 +88,7 @@
       </g>
       <g>
         <rect class="st4" x="86.08" y="325.57" width="3.6" height="14.33" transform="translate(-209.54 159.6) rotate(-45)"/>
-        <rect class="st4" x="73.12" y="330.92" width="14.33" height="3.6" transform="translate(-211.76 154.22) rotate(-45)"/>
+        <rect class="st4" x="73.11" y="330.92" width="14.33" height="3.6" transform="translate(-211.75 154.22) rotate(-45)"/>
       </g>
       <g>
         <rect class="st4" x="95.68" y="284.07" width="3.6" height="14.33"/>
@@ -125,12 +125,12 @@
   <g>
     <g>
       <g>
-        <rect class="st4" x="1031.48" y="78.43" width="14.33" height="3.6" transform="translate(247.48 757.94) rotate(-45)"/>
+        <rect class="st4" x="1031.48" y="78.44" width="14.33" height="3.6" transform="translate(247.47 757.93) rotate(-45)"/>
         <rect class="st4" x="1036.84" y="80.65" width="3.6" height="14.33" transform="translate(242.12 760.15) rotate(-45)"/>
       </g>
       <g>
         <rect class="st4" x="986" y="86.01" width="14.33" height="3.6" transform="translate(228.8 727.99) rotate(-45)"/>
-        <rect class="st4" x="991.37" y="73.06" width="3.6" height="14.33" transform="translate(234.16 725.78) rotate(-45)"/>
+        <rect class="st4" x="991.36" y="73.07" width="3.6" height="14.33" transform="translate(234.16 725.77) rotate(-45)"/>
       </g>
       <g>
         <rect class="st4" x="1017.91" y="99.6" width="3.6" height="14.33" transform="translate(223.17 752.31) rotate(-45)"/>
@@ -142,7 +142,7 @@
       </g>
       <g>
         <rect class="st4" x="1010.31" y="54.11" width="3.6" height="14.33" transform="translate(253.11 733.62) rotate(-45)"/>
-        <rect class="st4" x="1012.53" y="59.48" width="14.33" height="3.6" transform="translate(255.33 738.99) rotate(-45)"/>
+        <rect class="st4" x="1012.53" y="59.49" width="14.33" height="3.6" transform="translate(255.32 738.98) rotate(-45)"/>
       </g>
       <g>
         <rect class="st4" x="989.99" y="68.81" width="14.34" height="3.6"/>
@@ -171,15 +171,15 @@
   <g>
     <g>
       <g>
-        <rect class="st4" x="565.57" y="78.42" width="14.33" height="3.6" transform="translate(111.02 428.48) rotate(-45)"/>
+        <rect class="st4" x="565.56" y="78.42" width="14.33" height="3.6" transform="translate(111.02 428.48) rotate(-45)"/>
         <rect class="st4" x="570.93" y="80.64" width="3.6" height="14.33" transform="translate(105.66 430.7) rotate(-45)"/>
       </g>
       <g>
-        <rect class="st4" x="520.09" y="86" width="14.33" height="3.6" transform="translate(92.34 398.54) rotate(-45)"/>
+        <rect class="st4" x="520.08" y="86" width="14.33" height="3.6" transform="translate(92.34 398.54) rotate(-45)"/>
         <rect class="st4" x="525.46" y="73.05" width="3.6" height="14.33" transform="translate(97.71 396.32) rotate(-45)"/>
       </g>
       <g>
-        <rect class="st4" x="551.99" y="99.59" width="3.6" height="14.33" transform="translate(86.71 422.86) rotate(-45)"/>
+        <rect class="st4" x="551.99" y="99.59" width="3.6" height="14.33" transform="translate(86.71 422.85) rotate(-45)"/>
         <rect class="st4" x="539.04" y="104.94" width="14.33" height="3.6" transform="translate(84.5 417.49) rotate(-45)"/>
       </g>
       <g>
@@ -221,11 +221,11 @@
         <rect class="st4" x="570.93" y="306.63" width="3.6" height="14.33" transform="translate(-54.14 496.89) rotate(-45)"/>
       </g>
       <g>
-        <rect class="st4" x="520.09" y="311.99" width="14.33" height="3.6" transform="translate(-67.46 464.73) rotate(-45)"/>
+        <rect class="st4" x="520.08" y="311.99" width="14.33" height="3.6" transform="translate(-67.45 464.73) rotate(-45)"/>
         <rect class="st4" x="525.46" y="299.04" width="3.6" height="14.33" transform="translate(-62.09 462.51) rotate(-45)"/>
       </g>
       <g>
-        <rect class="st4" x="551.99" y="325.58" width="3.6" height="14.33" transform="translate(-73.08 489.05) rotate(-45)"/>
+        <rect class="st4" x="551.99" y="325.58" width="3.6" height="14.33" transform="translate(-73.09 489.05) rotate(-45)"/>
         <rect class="st4" x="539.04" y="330.93" width="14.33" height="3.6" transform="translate(-75.3 483.68) rotate(-45)"/>
       </g>
       <g>
@@ -233,8 +233,8 @@
         <rect class="st4" x="561.6" y="294.8" width="14.34" height="3.6"/>
       </g>
       <g>
-        <rect class="st4" x="544.39" y="280.09" width="3.6" height="14.33" transform="translate(-43.15 470.35) rotate(-45)"/>
-        <rect class="st4" x="546.62" y="285.46" width="14.33" height="3.6" transform="translate(-40.93 475.72) rotate(-45)"/>
+        <rect class="st4" x="544.38" y="280.09" width="3.6" height="14.33" transform="translate(-43.15 470.35) rotate(-45)"/>
+        <rect class="st4" x="546.61" y="285.46" width="14.33" height="3.6" transform="translate(-40.92 475.72) rotate(-45)"/>
       </g>
       <g>
         <rect class="st4" x="524.07" y="294.8" width="14.34" height="3.6"/>
@@ -267,11 +267,11 @@
         <rect class="st4" x="570.93" y="532.54" width="3.6" height="14.33" transform="translate(-213.88 563.06) rotate(-45)"/>
       </g>
       <g>
-        <rect class="st4" x="520.08" y="537.9" width="14.33" height="3.6" transform="translate(-227.2 530.9) rotate(-45)"/>
-        <rect class="st4" x="525.45" y="524.95" width="3.6" height="14.33" transform="translate(-221.84 528.68) rotate(-45)"/>
+        <rect class="st4" x="520.08" y="537.91" width="14.33" height="3.6" transform="translate(-227.2 530.89) rotate(-45)"/>
+        <rect class="st4" x="525.44" y="524.96" width="3.6" height="14.33" transform="translate(-221.84 528.67) rotate(-45)"/>
       </g>
       <g>
-        <rect class="st4" x="551.99" y="551.49" width="3.6" height="14.33" transform="translate(-232.83 555.22) rotate(-45)"/>
+        <rect class="st4" x="551.99" y="551.5" width="3.6" height="14.33" transform="translate(-232.83 555.21) rotate(-45)"/>
         <rect class="st4" x="539.03" y="556.84" width="14.33" height="3.6" transform="translate(-235.04 549.84) rotate(-45)"/>
       </g>
       <g>
@@ -314,11 +314,11 @@
       </g>
       <g>
         <rect class="st4" x="986" y="312" width="14.33" height="3.6" transform="translate(69 794.18) rotate(-45)"/>
-        <rect class="st4" x="991.37" y="299.05" width="3.6" height="14.33" transform="translate(74.37 791.96) rotate(-45)"/>
+        <rect class="st4" x="991.37" y="299.04" width="3.6" height="14.33" transform="translate(74.37 791.97) rotate(-45)"/>
       </g>
       <g>
-        <rect class="st4" x="1017.91" y="325.59" width="3.6" height="14.33" transform="translate(63.37 818.5) rotate(-45)"/>
-        <rect class="st4" x="1004.95" y="330.93" width="14.33" height="3.6" transform="translate(61.16 813.13) rotate(-45)"/>
+        <rect class="st4" x="1017.91" y="325.58" width="3.6" height="14.33" transform="translate(63.38 818.5) rotate(-45)"/>
+        <rect class="st4" x="1004.94" y="330.93" width="14.33" height="3.6" transform="translate(61.16 813.12) rotate(-45)"/>
       </g>
       <g>
         <rect class="st4" x="1027.51" y="284.07" width="3.6" height="14.33"/>
@@ -356,15 +356,15 @@
     <g>
       <g>
         <rect class="st4" x="1031.48" y="530.33" width="14.33" height="3.6" transform="translate(-72.06 890.29) rotate(-45)"/>
-        <rect class="st4" x="1036.84" y="532.55" width="3.6" height="14.33" transform="translate(-77.42 892.51) rotate(-45)"/>
+        <rect class="st4" x="1036.85" y="532.55" width="3.6" height="14.33" transform="translate(-77.43 892.51) rotate(-45)"/>
       </g>
       <g>
-        <rect class="st4" x="985.99" y="537.91" width="14.33" height="3.6" transform="translate(-90.74 860.35) rotate(-45)"/>
+        <rect class="st4" x="985.99" y="537.92" width="14.33" height="3.6" transform="translate(-90.75 860.35) rotate(-45)"/>
         <rect class="st4" x="991.36" y="524.96" width="3.6" height="14.33" transform="translate(-85.38 858.13) rotate(-45)"/>
       </g>
       <g>
         <rect class="st4" x="1017.9" y="551.5" width="3.6" height="14.33" transform="translate(-96.37 884.67) rotate(-45)"/>
-        <rect class="st4" x="1004.94" y="556.85" width="14.33" height="3.6" transform="translate(-98.58 879.29) rotate(-45)"/>
+        <rect class="st4" x="1004.95" y="556.85" width="14.33" height="3.6" transform="translate(-98.58 879.3) rotate(-45)"/>
       </g>
       <g>
         <rect class="st4" x="1027.51" y="509.98" width="3.6" height="14.33"/>
@@ -406,10 +406,10 @@
       </g>
       <g>
         <rect class="st4" x="54.17" y="537.9" width="14.33" height="3.6" transform="translate(-363.66 201.44) rotate(-45)"/>
-        <rect class="st4" x="59.54" y="524.95" width="3.6" height="14.33" transform="translate(-358.3 199.23) rotate(-45)"/>
+        <rect class="st4" x="59.54" y="524.95" width="3.6" height="14.33" transform="translate(-358.3 199.22) rotate(-45)"/>
       </g>
       <g>
-        <rect class="st4" x="86.08" y="551.48" width="3.6" height="14.33" transform="translate(-369.29 225.76) rotate(-45)"/>
+        <rect class="st4" x="86.07" y="551.48" width="3.6" height="14.33" transform="translate(-369.28 225.76) rotate(-45)"/>
         <rect class="st4" x="73.12" y="556.83" width="14.33" height="3.6" transform="translate(-371.5 220.39) rotate(-45)"/>
       </g>
       <g>
@@ -417,8 +417,8 @@
         <rect class="st4" x="95.68" y="520.72" width="14.33" height="3.6"/>
       </g>
       <g>
-        <rect class="st4" x="78.47" y="506" width="3.6" height="14.33" transform="translate(-339.35 207.07) rotate(-45)"/>
-        <rect class="st4" x="80.7" y="511.37" width="14.33" height="3.6" transform="translate(-337.13 212.44) rotate(-45)"/>
+        <rect class="st4" x="78.47" y="506.01" width="3.6" height="14.33" transform="translate(-339.36 207.07) rotate(-45)"/>
+        <rect class="st4" x="80.7" y="511.38" width="14.33" height="3.6" transform="translate(-337.13 212.44) rotate(-45)"/>
       </g>
       <g>
         <rect class="st4" x="58.15" y="520.72" width="14.34" height="3.6"/>
