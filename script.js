@@ -374,3 +374,167 @@ document.querySelectorAll('.color-card[data-base-rgb]').forEach(card => {
 
   inputEl.value = String(updateHierarchy(inputEl.value));
 })();
+
+// === Generador de degradados CILPEN (mínimo 2 colores activos) ===
+(() => {
+  const CILPEN_PALETTE = [
+    { id: 'verde-cilpen', name: 'Verde Cilpen', hex: '#6ABF4B' },
+    { id: 'azul-cilpen', name: 'Azul Cilpen', hex: '#004876' },
+    { id: 'aqua', name: 'Aqua', hex: '#007A87' },
+    { id: 'indigo', name: 'Índigo', hex: '#7856D6' },
+    { id: 'rosa-tierra', name: 'Rosa tierra', hex: '#C89B96' },
+    { id: 'amarillo-sol', name: 'Amarillo sol', hex: '#F2CC59' },
+    { id: 'negro-profundo', name: 'Negro profundo', hex: '#0B1E28' }
+  ];
+
+  const rowsContainer = document.getElementById('gradientStopRows');
+  const previewCanvas = document.getElementById('gradientPreviewCanvas');
+  const stopsBar = document.getElementById('gradientStopsBar');
+  const hintEl = document.getElementById('gradientMinHint');
+
+  if (!rowsContainer || !previewCanvas) return;
+
+  // Estado inicial con 3 filas como en el boceto
+  const stopsState = [
+    { colorId: 'verde-cilpen', active: true, open: false },
+    { colorId: 'azul-cilpen', active: true, open: false },
+    { colorId: 'negro-profundo', active: true, open: true }
+  ];
+
+  let hintTimer = null;
+
+  function getColorById(id) {
+    return CILPEN_PALETTE.find(c => c.id === id) || CILPEN_PALETTE[0];
+  }
+
+  function showMinColorsHint() {
+    if (!hintEl) return;
+    hintEl.classList.add('is-visible');
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => {
+      hintEl.classList.remove('is-visible');
+    }, 2200);
+  }
+
+  function syncCheckboxStates() {
+    const activeCount = stopsState.filter(s => s.active).length;
+    const checkboxes = rowsContainer.querySelectorAll('.gradient-check-input');
+    checkboxes.forEach((cb, idx) => {
+      const isLastRemainingActive = stopsState[idx].active && activeCount <= 2;
+      cb.disabled = isLastRemainingActive;
+      cb.title = isLastRemainingActive
+        ? 'Debe haber al menos 2 colores activos'
+        : 'Activar o desactivar color';
+    });
+  }
+
+  function renderPreview() {
+    const activeStops = stopsState.filter(s => s.active).map(s => getColorById(s.colorId));
+
+    if (activeStops.length < 2) return;
+
+    const gradientCss = `linear-gradient(90deg, ${activeStops.map(c => c.hex).join(', ')})`;
+    previewCanvas.style.background = gradientCss;
+
+    if (stopsBar) {
+      stopsBar.innerHTML = activeStops
+        .map(c => `<span class="gradient-stop-marker" style="background-color: ${c.hex};" title="${c.name}"></span>`)
+        .join('');
+    }
+  }
+
+  function renderRows() {
+    rowsContainer.innerHTML = '';
+
+    stopsState.forEach((stop, index) => {
+      const currentColor = getColorById(stop.colorId);
+      const card = document.createElement('div');
+      card.className = 'gradient-stop-card';
+      if (stop.open) card.classList.add('is-open');
+      if (!stop.active) card.classList.add('is-disabled');
+
+      const header = document.createElement('div');
+      header.className = 'gradient-stop-header';
+
+      const swatchBtn = document.createElement('button');
+      swatchBtn.type = 'button';
+      swatchBtn.className = 'gradient-swatch-btn';
+      swatchBtn.style.backgroundColor = currentColor.hex;
+      swatchBtn.setAttribute('aria-label', `Color actual: ${currentColor.name}`);
+      swatchBtn.addEventListener('click', () => {
+        stop.open = !stop.open;
+        renderRows();
+      });
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'gradient-stop-name';
+      nameSpan.textContent = currentColor.name;
+
+      const dropBtn = document.createElement('button');
+      dropBtn.type = 'button';
+      dropBtn.className = 'gradient-dropdown-btn';
+      dropBtn.setAttribute('aria-expanded', String(stop.open));
+      dropBtn.setAttribute('aria-label', `Desplegar colores para ${currentColor.name}`);
+      dropBtn.innerHTML = `
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="4 6 8 10 12 6"></polyline>
+        </svg>
+      `;
+      dropBtn.addEventListener('click', () => {
+        stop.open = !stop.open;
+        renderRows();
+      });
+
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.className = 'gradient-check-input';
+      checkbox.checked = stop.active;
+      checkbox.setAttribute('aria-label', `Activar ${currentColor.name}`);
+      checkbox.addEventListener('change', () => {
+        const activeCount = stopsState.filter(s => s.active).length;
+        if (!checkbox.checked && activeCount <= 2) {
+          checkbox.checked = true;
+          showMinColorsHint();
+          syncCheckboxStates();
+          return;
+        }
+        stop.active = checkbox.checked;
+        renderPreview();
+        syncCheckboxStates();
+        card.classList.toggle('is-disabled', !stop.active);
+      });
+
+      header.append(swatchBtn, nameSpan, dropBtn, checkbox);
+
+      const popover = document.createElement('div');
+      popover.className = 'gradient-palette-popover';
+
+      CILPEN_PALETTE.forEach(paletteColor => {
+        const optBtn = document.createElement('button');
+        optBtn.type = 'button';
+        optBtn.className = 'gradient-option-swatch';
+        if (paletteColor.id === stop.colorId) optBtn.classList.add('is-selected');
+        optBtn.style.backgroundColor = paletteColor.hex;
+        optBtn.title = paletteColor.name;
+        optBtn.setAttribute('aria-label', `Seleccionar ${paletteColor.name}`);
+        optBtn.addEventListener('click', () => {
+          stop.colorId = paletteColor.id;
+          renderRows();
+          renderPreview();
+        });
+        popover.appendChild(optBtn);
+      });
+
+      card.append(header, popover);
+      rowsContainer.appendChild(card);
+
+      // Mantener referencia al índice para syncCheckboxStates
+      card.dataset.index = String(index);
+    });
+
+    syncCheckboxStates();
+  }
+
+  renderRows();
+  renderPreview();
+})();
