@@ -297,3 +297,80 @@ document.querySelectorAll('.color-card[data-base-rgb]').forEach(card => {
 
   applyPercentage(100);
 });
+
+// === Jerarquías tipográficas dinámicas con proporción áurea (1.618) ===
+(() => {
+  const PHI = 1.618;
+  const inputEl = document.getElementById('baseParagraphPt');
+  const hierarchyList = document.getElementById('typeHierarchyScale');
+  const stepButtons = document.querySelectorAll('.type-step-btn[data-step]');
+
+  if (!inputEl || !hierarchyList) return;
+
+  // Redondeo solicitado: .01-.49 hacia abajo, .50-.99 hacia arriba
+  function roundGolden(value) {
+    return Math.floor(value + 0.5);
+  }
+
+  function updateHierarchy(rawPt) {
+    const min = Number(inputEl.min) || 8;
+    const max = Number(inputEl.max) || 24;
+    let pSize = parseInt(rawPt, 10);
+
+    if (Number.isNaN(pSize)) {
+      pSize = 12;
+    }
+    pSize = Math.max(min, Math.min(max, pSize));
+
+    const h3Size = roundGolden(pSize * PHI);
+    const h2Size = roundGolden(h3Size * PHI);
+    const h1Size = roundGolden(h2Size * PHI);
+    const smallSize = Math.max(1, roundGolden(pSize / PHI));
+
+    const sizesByTag = {
+      h1: h1Size,
+      h2: h2Size,
+      h3: h3Size,
+      p: pSize,
+      small: smallSize
+    };
+
+    Object.entries(sizesByTag).forEach(([tag, sizePt]) => {
+      const row = hierarchyList.querySelector(`.type-hierarchy-row[data-tag="${tag}"]`);
+      if (!row) return;
+
+      const sampleEl = row.querySelector('[data-sample-text]');
+      const sizeValEl = row.querySelector('[data-size-pt]');
+
+      // Solo se modifica visualmente la segunda columna y el número de Tamaño (pt) en la tercera
+      if (sampleEl) {
+        sampleEl.style.fontSize = `${sizePt}pt`;
+      }
+      if (sizeValEl) {
+        sizeValEl.textContent = String(sizePt);
+      }
+    });
+
+    return pSize;
+  }
+
+  inputEl.addEventListener('input', () => {
+    if (inputEl.value === '') return;
+    updateHierarchy(inputEl.value);
+  });
+
+  inputEl.addEventListener('change', () => {
+    inputEl.value = String(updateHierarchy(inputEl.value));
+  });
+
+  stepButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const delta = Number(btn.dataset.step) || 0;
+      const current = updateHierarchy(inputEl.value);
+      const nextVal = updateHierarchy(current + delta);
+      inputEl.value = String(nextVal);
+    });
+  });
+
+  inputEl.value = String(updateHierarchy(inputEl.value));
+})();
